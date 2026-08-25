@@ -1,0 +1,8 @@
+{
+  "name": "Remix アズールレーン 編成・装備・EXPマネージャー",
+  "description": "アズールレーンの艦船編成の作成・管理、各艦船のLv・経験値・スキルレベル・ステータス詳細管理、装備構成の最適化、経験値・周回計算および制空値・燃料計算が行える総合フリートツール",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
