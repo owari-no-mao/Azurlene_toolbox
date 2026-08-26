@@ -14,6 +14,7 @@ import { ShipDatabaseView } from './components/ShipDatabase/ShipDatabaseView';
 import { AIAdvisorModal } from './components/AIAdvisor/AIAdvisorModal';
 import { ExportImportModal } from './components/Common/ExportImportModal';
 import { PresetSelectorModal } from './components/Common/PresetSelectorModal';
+import { ArrowLeft, Anchor, Calculator, BookOpen, Sparkles } from 'lucide-react';
 
 const LOCAL_STORAGE_KEY = 'azurlane_fleet_manager_fleets_v1';
 
@@ -105,7 +106,7 @@ export default function App() {
   const currentFleet = fleets[activeFleetIndex] || fleets[0];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased flex flex-col selection:bg-cyan-500 selection:text-slate-950">
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased flex flex-col selection:bg-cyan-500 selection:text-slate-950 relative">
       {/* Global Navigation Header */}
       <Navbar
         activeTab={activeTab}
@@ -115,6 +116,21 @@ export default function App() {
         onResetFleet={handleResetCurrentFleet}
         onOpenAdvisor={() => setIsAdvisorOpen(true)}
       />
+
+      {/* Floating Side Back & Quick Nav Dock (Always accessible on the side) */}
+      <aside className="fixed left-3 bottom-6 z-40 flex flex-col gap-2 pointer-events-auto">
+        {activeTab !== 'fleet' && (
+          <button
+            id="btn-side-back-to-fleet"
+            onClick={() => setActiveTab('fleet')}
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white font-black text-xs shadow-2xl shadow-cyan-950/60 border border-cyan-400/60 transition-all hover:scale-105 active:scale-95 group"
+            title="サイドでバック（艦隊編成画面に戻る）"
+          >
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+            <span className="font-bold">編成にバック</span>
+          </button>
+        )}
+      </aside>
 
       {/* Main Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 space-y-6">
@@ -135,19 +151,22 @@ export default function App() {
             currentFleet={currentFleet}
             selectedStage={selectedStage}
             onSelectStage={setSelectedStage}
+            onBackToFleet={() => setActiveTab('fleet')}
           />
         )}
 
-        {activeTab === 'database' && <ShipDatabaseView />}
+        {activeTab === 'database' && (
+          <ShipDatabaseView onBackToFleet={() => setActiveTab('fleet')} />
+        )}
       </main>
 
       {/* Footer */}
       <footer className="border-t border-slate-900 bg-slate-950 py-6 px-4 text-center text-xs text-slate-500 space-y-1">
-        <p>
-          Azur Lane Fleet & EXP Manager • アズールレーン 艦隊編成・経験値・装備総合管理ツール
+        <p className="font-bold text-slate-400">
+          アズールレーン 編成・装備・EXPマネージャー • Azur Lane Fleet, Gear & EXP Manager
         </p>
         <p className="text-[11px] text-slate-600">
-          参考: AzurLaneFleet (x94fujo6rpg.github.io/AzurLaneFleet) • 燃料上限・制空値・計画艦EXP計算対応
+          燃料上限・制空値・計画艦EXP計算・最新UR/第7期計画艦・装備シミュレーション対応
         </p>
       </footer>
 

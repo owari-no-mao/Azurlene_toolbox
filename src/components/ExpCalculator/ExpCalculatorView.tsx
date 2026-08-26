@@ -21,18 +21,21 @@ import {
   ChevronRight,
   TrendingUp,
   Coins,
+  ArrowLeft,
 } from 'lucide-react';
 
 interface ExpCalculatorViewProps {
   currentFleet: Fleet;
   selectedStage: StageData;
   onSelectStage: (stage: StageData) => void;
+  onBackToFleet?: () => void;
 }
 
 export const ExpCalculatorView: React.FC<ExpCalculatorViewProps> = ({
   currentFleet,
   selectedStage,
   onSelectStage,
+  onBackToFleet,
 }) => {
   // Extract all ships present in current fleet
   const fleetShips = useMemo(() => {
@@ -138,17 +141,29 @@ export const ExpCalculatorView: React.FC<ExpCalculatorViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Title & Stage Banner */}
-      <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <Calculator className="w-5 h-5 text-cyan-400" />
-            <h2 className="text-lg font-black text-white">
-              経験値・周回シミュレーター (EXP & Farming Calculator)
-            </h2>
+      <div className="bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          {onBackToFleet && (
+            <button
+              onClick={onBackToFleet}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-cyan-600/20 text-slate-300 hover:text-cyan-300 border border-slate-700 hover:border-cyan-500/50 text-xs font-bold transition-all shrink-0 group shadow-sm"
+              title="艦隊編成画面に戻る"
+            >
+              <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
+              <span>編成に戻る</span>
+            </button>
+          )}
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <Calculator className="w-5 h-5 text-cyan-400" />
+              <h2 className="text-lg font-black text-white">
+                経験値・周回シミュレーター (EXP & Farming Calculator)
+              </h2>
+            </div>
+            <p className="text-xs text-slate-400">
+              海域の燃料上限、旗艦・MVP・好感度・戦意高揚・スキル補正を完全網羅した高精度計算
+            </p>
           </div>
-          <p className="text-xs text-slate-400">
-            海域の燃料上限、旗艦・MVP・好感度・戦意高揚・スキル補正を完全網羅した高精度計算
-          </p>
         </div>
 
         {/* Stage Selector */}

@@ -40,7 +40,23 @@ async function generateResilientText(
       }
     } catch (err: any) {
       console.warn(`Gemini (${model}) request warning:`, err?.message || err);
-      // Try next model if 503 / 429 / etc.
+      // If error was due to tool conflict with json mode, retry without tools
+      if (config?.tools && config?.responseMimeType === "application/json") {
+        try {
+          const strippedConfig = { ...config };
+          delete strippedConfig.tools;
+          const retryResp = await ai.models.generateContent({
+            model,
+            contents,
+            config: strippedConfig,
+          });
+          if (retryResp && retryResp.text) {
+            return retryResp.text;
+          }
+        } catch (innerErr) {
+          console.warn(`Gemini (${model}) retry warning:`, innerErr);
+        }
+      }
     }
   }
   return null;

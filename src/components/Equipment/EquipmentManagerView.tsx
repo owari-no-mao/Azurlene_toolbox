@@ -73,7 +73,7 @@ export const EquipmentManagerView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/40 p-5 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Wrench className="w-5 h-5 text-cyan-400" />
@@ -174,7 +174,7 @@ export const EquipmentManagerView: React.FC = () => {
                       <span
                         className={`text-[9px] font-black px-1.5 py-0.5 rounded ${
                           eq.rarity === 'UR' || eq.rarity === 'DR'
-                            ? 'bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-black'
+                            ? 'bg-amber-500 text-slate-950 font-black'
                             : eq.rarity === 'SSR'
                             ? 'bg-yellow-400 text-slate-950 font-bold'
                             : 'bg-purple-600 text-white'

@@ -175,7 +175,7 @@ export const EquipmentPickerModal: React.FC<EquipmentPickerModalProps> = ({
                     <span
                       className={`text-[9px] font-black px-1.5 py-0.5 rounded ${
                         eq.rarity === 'UR' || eq.rarity === 'DR'
-                          ? 'bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950 font-black'
+                          ? 'bg-amber-500 text-slate-950 font-black'
                           : eq.rarity === 'SSR'
                           ? 'bg-yellow-400 text-slate-950 font-bold'
                           : 'bg-purple-600 text-white'

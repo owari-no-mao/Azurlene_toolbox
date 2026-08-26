@@ -97,13 +97,13 @@ export const ShipAvatar: React.FC<ShipAvatarProps> = ({
           className={`${imgClassName} transition-transform duration-300 hover:scale-105`}
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 border border-cyan-900/40">
+        <div className="w-full h-full flex items-center justify-center bg-slate-900 border border-slate-800">
           {renderHullSilhouette()}
         </div>
       )}
 
       {/* Naval Warship Indicator Overlay */}
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent py-0.5 px-1 flex items-center justify-between pointer-events-none">
+      <div className="absolute inset-x-0 bottom-0 bg-slate-950/80 py-0.5 px-1 flex items-center justify-between pointer-events-none">
         <span className="text-[8px] font-mono font-bold text-slate-300 drop-shadow">
           {hullType}
         </span>

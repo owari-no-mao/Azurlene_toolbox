@@ -47,14 +47,14 @@ interface ShipTrainingDetailModalProps {
   selectedStage?: StageData;
 }
 
-const RARITY_GRADIENTS: Record<string, string> = {
-  UR: 'from-amber-400 via-rose-500 to-cyan-400 text-white border-amber-300 shadow-amber-500/20',
-  DR: 'from-amber-400 via-rose-500 to-cyan-400 text-white border-amber-300 shadow-amber-500/20',
-  SSR: 'from-amber-500 to-yellow-300 text-slate-950 border-amber-400 shadow-amber-500/20',
-  PR: 'from-amber-500 to-yellow-300 text-slate-950 border-amber-400 shadow-amber-500/20',
-  SR: 'from-purple-600 to-pink-500 text-white border-purple-400 shadow-purple-500/20',
-  R: 'from-blue-600 to-cyan-500 text-white border-blue-400 shadow-blue-500/20',
-  N: 'from-slate-600 to-slate-400 text-white border-slate-500',
+const RARITY_BADGES: Record<string, string> = {
+  UR: 'bg-amber-500 text-slate-950 border-amber-300 font-black',
+  DR: 'bg-amber-500 text-slate-950 border-amber-300 font-black',
+  SSR: 'bg-yellow-500 text-slate-950 border-yellow-400 font-black',
+  PR: 'bg-yellow-500 text-slate-950 border-yellow-400 font-black',
+  SR: 'bg-purple-600 text-white border-purple-400 font-bold',
+  R: 'bg-blue-600 text-white border-blue-400 font-bold',
+  N: 'bg-slate-700 text-slate-200 border-slate-600 font-bold',
 };
 
 const SKILL_TYPE_BADGES: Record<string, { label: string; bg: string; text: string; border: string }> = {
@@ -260,7 +260,7 @@ export const ShipTrainingDetailModal: React.FC<ShipTrainingDetailModalProps> = (
         className="relative w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92vh]"
       >
         {/* Header Section */}
-        <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-950 via-slate-900 to-cyan-950/50 border-b border-slate-800 flex items-center justify-between shrink-0">
+        <div className="p-4 sm:p-5 bg-slate-950 border-b border-slate-800 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div className="relative rounded-xl overflow-hidden border-2 border-cyan-500/40 bg-slate-950 shrink-0 shadow-lg">
               <ShipAvatar
@@ -271,7 +271,7 @@ export const ShipTrainingDetailModal: React.FC<ShipTrainingDetailModalProps> = (
                 className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl"
               />
               {shipInstance.isRetrofit && (
-                <span className="absolute bottom-0 inset-x-0 bg-gradient-to-r from-amber-600 to-yellow-500 text-[9px] font-black text-slate-950 text-center py-0.2 z-10">
+                <span className="absolute bottom-0 inset-x-0 bg-amber-500 text-[9px] font-black text-slate-950 text-center py-0.2 z-10">
                   改 KAI
                 </span>
               )}
@@ -280,8 +280,8 @@ export const ShipTrainingDetailModal: React.FC<ShipTrainingDetailModalProps> = (
             <div>
               <div className="flex items-center gap-1.5 flex-wrap mb-1">
                 <span
-                  className={`px-1.5 py-0.5 rounded text-[10px] font-black bg-gradient-to-r ${
-                    RARITY_GRADIENTS[baseData.rarity]
+                  className={`px-1.5 py-0.5 rounded text-[10px] ${
+                    RARITY_BADGES[baseData.rarity]
                   }`}
                 >
                   {baseData.rarity}
@@ -424,7 +424,7 @@ export const ShipTrainingDetailModal: React.FC<ShipTrainingDetailModalProps> = (
                 {shipInstance.level < 125 && (
                   <div className="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden border border-slate-800">
                     <div
-                      className="bg-gradient-to-r from-cyan-500 to-blue-500 h-full transition-all duration-300"
+                      className="bg-cyan-500 h-full transition-all duration-300"
                       style={{ width: `${expInfo.percent}%` }}
                     />
                   </div>
@@ -898,7 +898,7 @@ export const ShipTrainingDetailModal: React.FC<ShipTrainingDetailModalProps> = (
         <div className="p-4 bg-slate-950 border-t border-slate-800 flex items-center justify-end gap-3 shrink-0">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs shadow-lg shadow-cyan-500/20 transition-all"
+            className="px-5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow-sm transition-all"
           >
             完了 (設定を反映)
           </button>

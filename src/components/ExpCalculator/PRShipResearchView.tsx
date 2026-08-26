@@ -187,7 +187,7 @@ export const PRShipResearchView: React.FC<PRShipResearchViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-purple-950/40 to-slate-900 p-5 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Compass className="w-5 h-5 text-purple-400" />
@@ -324,7 +324,7 @@ export const PRShipResearchView: React.FC<PRShipResearchViewProps> = ({
         <div className="lg:col-span-2 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Total Runs Needed */}
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-purple-950/40 to-slate-900 border border-purple-500/40 shadow-lg">
+            <div className="p-5 rounded-2xl bg-slate-900 border border-purple-500/40 shadow-lg">
               <div className="flex items-center justify-between text-xs text-purple-300 font-bold mb-2">
                 <span>合計必要周回数 ({selectedStage.displayName})</span>
                 <span className="font-mono text-white">残 {prCalc.totalRemaining.toLocaleString()} EXP</span>

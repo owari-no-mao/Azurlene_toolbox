@@ -1,5 +1,6 @@
 export type HullType =
   | 'DD' // 駆逐艦
+  | 'DDG' // ミサイル駆逐艦
   | 'CL' // 軽巡洋艦
   | 'CA' // 重巡洋艦
   | 'CB' // 超巡洋艦
@@ -43,6 +44,8 @@ export type EquipSlotCategory =
   | 'fighter'
   | 'dive_bomber'
   | 'torp_bomber'
+  | 'seaplane'
+  | 'missile'
   | 'aa_gun'
   | 'auxiliary'
   | 'asw'
@@ -100,6 +103,49 @@ export interface EquippedItem {
 
 export type ShipTier = 'EX' | 'SS' | 'S' | 'A' | 'B';
 
+export type ArmorType = 'Light' | 'Medium' | 'Heavy'; // 軽装甲 / 中装甲 / 重装甲
+
+export type StatRating = 'EX' | 'SS' | 'S' | 'A' | 'B' | 'C' | 'D' | 'E';
+
+export interface StatRatings {
+  hp: StatRating;
+  fp: StatRating;
+  trp: StatRating;
+  aa: StatRating;
+  avi: StatRating;
+  rld: StatRating;
+  eva: StatRating;
+  asw?: StatRating;
+}
+
+export interface GrowthTendency {
+  ratings: StatRatings;
+  growthProfile: string; // 成長タイプ (e.g. '戦艦型（高火力・大口径砲弾補正・後半高成長）', '空母型（航空特化・高装填・高制空値）')
+  keyStatPriorities: string[]; // 優先強化ステータス (例: ['火力', '命中', '主砲補正'])
+  awakeningBonus?: string; // 認識覚醒(Lv120/125)ボーナス恩恵
+}
+
+export interface RecommendedEquipSlot {
+  slotIndex: number;
+  slotName: string;
+  bestInSlot: Array<{
+    name: string;
+    rarity: Rarity;
+    reason: string;
+  }>;
+  alternatives?: Array<{
+    name: string;
+    rarity: Rarity;
+    reason: string;
+  }>;
+}
+
+export interface ShipSynergyInfo {
+  title: string;
+  desc: string;
+  recommendedPartners?: string[];
+}
+
 export interface ShipSkillInfo {
   id: string;
   name?: string;
@@ -115,11 +161,18 @@ export interface ShipBaseData {
   hullType: HullType;
   faction: Faction;
   rarity: Rarity;
+  armorType?: ArmorType; // 装甲種別 (軽装甲 / 中装甲 / 重装甲)
   tier: ShipTier; // 強さTier (EX, SS, S, A)
   tierDescription?: string; // Tier評価・採用理由
   position: PositionType;
   avatarUrl: string;
+  voiceActor?: string; // 担当声優 (CV)
+  illustrator?: string; // イラストレーター
   statsAt125: ShipStats;
+  growthTendency?: GrowthTendency; // ステータス成長傾向
+  recommendedEquipments?: RecommendedEquipSlot[]; // おすすめ装備相性
+  synergies?: ShipSynergyInfo[]; // 相性シナジー・編成相性
+  breakthroughBonuses?: string[]; // 限界突破/強化レベル特典
   slots: EquipSlotConfig[];
   hasRetrofit?: boolean;
   retrofitStatsBonus?: Partial<ShipStats>;

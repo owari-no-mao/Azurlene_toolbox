@@ -9,6 +9,7 @@ import {
   Share2,
   FolderOpen,
   RotateCcw,
+  ArrowLeft,
 } from 'lucide-react';
 
 export type ActiveTab = 'fleet' | 'exp' | 'database';
@@ -40,24 +41,43 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
       <div className="max-w-7xl mx-auto px-3 sm:px-6">
         <div className="flex items-center justify-between h-16">
-          {/* Logo & Brand */}
+          {/* Logo & Brand & Side Back Button */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-cyan-600 flex items-center justify-center border border-cyan-500/50">
-              <Anchor className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-black tracking-wider text-base sm:text-lg text-white font-mono">
-                  AZUR LANE
-                </span>
-                <span className="px-1.5 py-0.5 text-[10px] font-bold rounded bg-cyan-950 text-cyan-300 border border-cyan-700/50">
-                  FLEET v2.5
-                </span>
+            {activeTab !== 'fleet' ? (
+              <button
+                id="btn-nav-back-to-fleet"
+                onClick={() => setActiveTab('fleet')}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 hover:text-cyan-200 border border-cyan-500/50 text-xs font-bold transition-all shadow-sm group"
+                title="艦隊編成画面に戻る"
+              >
+                <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
+                <span className="hidden sm:inline">編成に戻る</span>
+                <span className="sm:hidden">戻る</span>
+              </button>
+            ) : null}
+
+            <button
+              onClick={() => setActiveTab('fleet')}
+              className="flex items-center gap-3 text-left focus:outline-none group"
+              title="トップ（艦隊編成）へ戻る"
+            >
+              <div className="w-10 h-10 rounded-xl bg-cyan-600 flex items-center justify-center border border-cyan-500 shadow-md group-hover:bg-cyan-500 transition-colors">
+                <Anchor className="w-5 h-5 text-white" />
               </div>
-              <p className="text-[11px] text-slate-400 font-sans hidden sm:block">
-                編成・経験値・海域攻略マネージャー
-              </p>
-            </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="font-black tracking-wider text-sm sm:text-base text-white">
+                    AzurLane Toolbox
+                  </span>
+                  <span className="px-1.5 py-0.5 text-[10px] font-bold rounded bg-cyan-950 text-cyan-300 border border-cyan-700/50">
+                    Toolbox
+                  </span>
+                </div>
+                <p className="text-[11px] font-semibold text-cyan-400/90 font-sans hidden sm:block">
+                  アズールレーン 編成・装備・EXPマネージャー
+                </p>
+              </div>
+            </button>
           </div>
 
           {/* Navigation Tabs (Desktop) */}

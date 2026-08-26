@@ -1,6 +1,8 @@
 import { ShipBaseData } from '../types';
 import { TIER_SS_SHIPS } from './ships/tierSS';
 import { TIER_S_SHIPS } from './ships/tierS';
+import { TIER_A_AND_B_SHIPS } from './ships/tierAandB';
+import { NEW_UR_AND_PR7_SHIPS } from './ships/newURandPR7';
 
 const BASE_SHIPS_DATA: ShipBaseData[] = [
   // =========================================================================
@@ -1269,7 +1271,7 @@ const BASE_SHIPS_DATA: ShipBaseData[] = [
   },
 ];
 
-// Helper to deduplicate and prioritize updated GameWith SS/S tier datasets
+// Helper to deduplicate and prioritize updated datasets
 function createMergedShipDataset(): ShipBaseData[] {
   const shipMap = new Map<string, ShipBaseData>();
   
@@ -1277,14 +1279,24 @@ function createMergedShipDataset(): ShipBaseData[] {
   for (const ship of BASE_SHIPS_DATA) {
     shipMap.set(ship.id, ship);
   }
+
+  // 2. Overlay Tier A and B ships
+  for (const ship of TIER_A_AND_B_SHIPS) {
+    shipMap.set(ship.id, ship);
+  }
   
-  // 2. Overlay S tier ships
+  // 3. Overlay S tier ships
   for (const ship of TIER_S_SHIPS) {
     shipMap.set(ship.id, ship);
   }
 
-  // 3. Overlay SS tier ships
+  // 4. Overlay SS tier ships
   for (const ship of TIER_SS_SHIPS) {
+    shipMap.set(ship.id, ship);
+  }
+
+  // 5. Overlay latest UR and PR7 ships
+  for (const ship of NEW_UR_AND_PR7_SHIPS) {
     shipMap.set(ship.id, ship);
   }
 
@@ -1293,8 +1305,70 @@ function createMergedShipDataset(): ShipBaseData[] {
 
 export const SHIPS_DATA: ShipBaseData[] = createMergedShipDataset();
 
-// PR Projects dataset for PR ship research calculator
+// PR Projects dataset for PR ship research calculator (PR1 ~ PR7)
 export const PR_PROJECTS = [
+  // PR7
+  {
+    id: 'admiral-nakhimov',
+    name: 'Admiral Nakhimov',
+    japaneseName: 'アドミラル・ナヒーモフ',
+    series: 7,
+    rarity: 'DR' as const,
+    targetFaction: ['Northern Parliament'] as any,
+    targetPositions: ['main'] as any,
+    phase1Exp: 1200000,
+    phase2Exp: 2400000,
+    avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Taiho_running_trials.jpg/640px-Taiho_running_trials.jpg',
+  },
+  {
+    id: 'napoli',
+    name: 'Napoli',
+    japaneseName: 'ナポリ',
+    series: 7,
+    rarity: 'DR' as const,
+    targetFaction: ['Sardegna Empire'] as any,
+    targetPositions: ['vanguard'] as any,
+    phase1Exp: 1200000,
+    phase2Exp: 2400000,
+    avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/USS_Baltimore_%28CA-68%29_underway_in_1943.jpg/640px-USS_Baltimore_%28CA-68%29_underway_in_1943.jpg',
+  },
+  {
+    id: 'daisen',
+    name: 'Daisen',
+    japaneseName: '大山',
+    series: 7,
+    rarity: 'PR' as const,
+    targetFaction: ['Sakura Empire'] as any,
+    targetPositions: ['main'] as any,
+    phase1Exp: 1000000,
+    phase2Exp: 2000000,
+    avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Japanese_aircraft_carrier_Shinano.jpg/640px-Japanese_aircraft_carrier_Shinano.jpg',
+  },
+  {
+    id: 'halford',
+    name: 'Halford',
+    japaneseName: 'ハルフォード',
+    series: 7,
+    rarity: 'PR' as const,
+    targetFaction: ['Eagle Union'] as any,
+    targetPositions: ['vanguard'] as any,
+    phase1Exp: 1000000,
+    phase2Exp: 2000000,
+    avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/USS_Laffey_%28DD-724%29_underway%2C_circa_in_the_late_1950s.jpg/640px-USS_Laffey_%28DD-724%29_underway%2C_circa_in_the_late_1950s.jpg',
+  },
+  {
+    id: 'bayard',
+    name: 'Bayard',
+    japaneseName: 'バヤール',
+    series: 7,
+    rarity: 'PR' as const,
+    targetFaction: ['Iris Libre', 'Vichya Dominion'] as any,
+    targetPositions: ['vanguard'] as any,
+    phase1Exp: 1000000,
+    phase2Exp: 2000000,
+    avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/HMS_Belfast_at_sea_in_1944.jpg/640px-HMS_Belfast_at_sea_in_1944.jpg',
+  },
+  // PR6
   {
     id: 'hindenburg',
     name: 'Hindenburg',
@@ -1308,6 +1382,19 @@ export const PR_PROJECTS = [
     avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Bundesarchiv_Bild_193-04-1-11%2C_Schwerer_Kreuzer_%22Prinz_Eugen%22.jpg/640px-Bundesarchiv_Bild_193-04-1-11%2C_Schwerer_Kreuzer_%22Prinz_Eugen%22.jpg',
   },
   {
+    id: 'kearsarge',
+    name: 'Kearsarge',
+    japaneseName: 'キアサージ',
+    series: 6,
+    rarity: 'DR' as const,
+    targetFaction: ['Eagle Union'] as any,
+    targetPositions: ['main'] as any,
+    phase1Exp: 1200000,
+    phase2Exp: 2400000,
+    avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/USS_Iowa_%28BB-61%29_underway_in_1984.jpg/480px-USS_Iowa_%28BB-61%29_underway_in_1984.jpg',
+  },
+  // PR5
+  {
     id: 'plymouth',
     name: 'Plymouth',
     japaneseName: 'プリマス',
@@ -1319,6 +1406,19 @@ export const PR_PROJECTS = [
     phase2Exp: 2400000,
     avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/HMS_Belfast_at_sea_in_1944.jpg/640px-HMS_Belfast_at_sea_in_1944.jpg',
   },
+  {
+    id: 'brest',
+    name: 'Brest',
+    japaneseName: 'ブレスト',
+    series: 5,
+    rarity: 'DR' as const,
+    targetFaction: ['Iris Libre'] as any,
+    targetPositions: ['vanguard'] as any,
+    phase1Exp: 1200000,
+    phase2Exp: 2400000,
+    avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/French_battleship_Richelieu_1943.jpg/640px-French_battleship_Richelieu_1943.jpg',
+  },
+  // PR4
   {
     id: 'aegir',
     name: 'Ägir',
@@ -1344,18 +1444,6 @@ export const PR_PROJECTS = [
     avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Taiho_running_trials.jpg/640px-Taiho_running_trials.jpg',
   },
   {
-    id: 'kearsarge',
-    name: 'Kearsarge',
-    japaneseName: 'キアサージ',
-    series: 6,
-    rarity: 'DR' as const,
-    targetFaction: ['Eagle Union'] as any,
-    targetPositions: ['main'] as any,
-    phase1Exp: 1200000,
-    phase2Exp: 2400000,
-    avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/USS_Iowa_%28BB-61%29_underway_in_1984.jpg/480px-USS_Iowa_%28BB-61%29_underway_in_1984.jpg',
-  },
-  {
     id: 'anchorage',
     name: 'Anchorage',
     japaneseName: 'アンカレッジ',
@@ -1366,5 +1454,31 @@ export const PR_PROJECTS = [
     phase1Exp: 1000000,
     phase2Exp: 2000000,
     avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/USS_Baltimore_%28CA-68%29_underway_in_1943.jpg/640px-USS_Baltimore_%28CA-68%29_underway_in_1943.jpg',
+  },
+  // PR2
+  {
+    id: 'friedrich-der-grosse',
+    name: 'Friedrich der Große',
+    japaneseName: 'フリードリヒ・デア・グローセ',
+    series: 2,
+    rarity: 'DR' as const,
+    targetFaction: ['Iron Blood'] as any,
+    targetPositions: ['main'] as any,
+    phase1Exp: 1200000,
+    phase2Exp: 2400000,
+    avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/German_battleship_Bismarck%2C_aerial_photograph_taken_in_May_1941.jpg/640px-German_battleship_Bismarck%2C_aerial_photograph_taken_in_May_1941.jpg',
+  },
+  // PR1
+  {
+    id: 'monarch',
+    name: 'Monarch',
+    japaneseName: 'モナーク',
+    series: 1,
+    rarity: 'PR' as const,
+    targetFaction: ['Royal Navy'] as any,
+    targetPositions: ['main'] as any,
+    phase1Exp: 1000000,
+    phase2Exp: 2000000,
+    avatarUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/USS_Iowa_%28BB-61%29_underway_in_1984.jpg/480px-USS_Iowa_%28BB-61%29_underway_in_1984.jpg',
   },
 ];
