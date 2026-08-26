@@ -3,6 +3,7 @@ import { Fleet, StageData, SuggestedFleetResponse, ShipInstance, EquippedItem } 
 import { calculateFleetStats } from '../../utils/calcUtils';
 import { SHIPS_DATA } from '../../data/shipsData';
 import { EQUIPMENTS_DATA } from '../../data/equipmentsData';
+import { getClientSideSuggestedFleet, getClientSideDiagnosis } from '../../utils/aiFallback';
 import {
   Sparkles,
   X,
@@ -112,21 +113,27 @@ export const AIAdvisorModal: React.FC<AIAdvisorModalProps> = ({
           availableShips: candidateShips,
           customRequirement: customRequirement.trim() || undefined,
         }),
-      });
+      }).catch(() => null);
 
-      if (!response.ok) {
-        throw new Error(`AI提案サーバー通信エラー: ${response.statusText}`);
+      if (!response || !response.ok) {
+        // Fallback directly to client-side engine (e.g. on GitHub Pages static host)
+        const fallbackData = getClientSideSuggestedFleet(selectedStage, activeFocus);
+        setSuggestResult(fallbackData);
+        return;
       }
 
       const data = await response.json();
       if (!data.success && data.error) {
-        throw new Error(data.error);
+        const fallbackData = getClientSideSuggestedFleet(selectedStage, activeFocus);
+        setSuggestResult(fallbackData);
+        return;
       }
 
       setSuggestResult(data);
     } catch (err: any) {
-      console.error('Suggest fleet error:', err);
-      setSuggestError(err.message || 'AI艦隊提案の取得に失敗しました。');
+      console.warn('Suggest fleet fetch fallback activated:', err);
+      const fallbackData = getClientSideSuggestedFleet(selectedStage, activeFocus);
+      setSuggestResult(fallbackData);
     } finally {
       setIsSuggesting(false);
     }
@@ -233,17 +240,20 @@ ${suggestResult.generalAdvice}`;
           targetStage: selectedStage,
           customPrompt: customQuestion || customPrompt || undefined,
         }),
-      });
+      }).catch(() => null);
 
-      if (!response.ok) {
-        throw new Error(`診断サーバー通信エラー: ${response.statusText}`);
+      if (!response || !response.ok) {
+        const fallbackText = getClientSideDiagnosis(selectedStage, customQuestion || customPrompt);
+        setAdvice(fallbackText);
+        return;
       }
 
       const data = await response.json();
-      setAdvice(data.advice || data.analysis);
+      setAdvice(data.advice || data.analysis || getClientSideDiagnosis(selectedStage));
     } catch (err: any) {
-      console.error(err);
-      setDiagnosisError(err.message || 'AI診断の取得に失敗しました。');
+      console.warn('Diagnosis fallback activated:', err);
+      const fallbackText = getClientSideDiagnosis(selectedStage, customQuestion || customPrompt);
+      setAdvice(fallbackText);
     } finally {
       setIsDiagnosing(false);
     }
