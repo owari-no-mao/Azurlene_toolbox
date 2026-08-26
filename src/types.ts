@@ -98,9 +98,11 @@ export interface EquippedItem {
   enhancementLevel: number; // 0 to 13 (+0 ~ +13)
 }
 
+export type ShipTier = 'EX' | 'SS' | 'S' | 'A';
+
 export interface ShipSkillInfo {
   id: string;
-  name: string;
+  name?: string;
   description: string;
   type: 'offense' | 'defense' | 'support' | 'barrage';
   maxLevel?: number; // default 10
@@ -113,6 +115,8 @@ export interface ShipBaseData {
   hullType: HullType;
   faction: Faction;
   rarity: Rarity;
+  tier: ShipTier; // 強さTier (EX, SS, S, A)
+  tierDescription?: string; // Tier評価・採用理由
   position: PositionType;
   avatarUrl: string;
   statsAt125: ShipStats;
@@ -214,3 +218,28 @@ export interface PresetGearTemplate {
   targetHullTypes: HullType[];
   gearIds: string[];
 }
+
+export interface SuggestedShipSlot {
+  slot: 'flagship' | 'mainTop' | 'mainBottom' | 'vanguardLead' | 'vanguardCenter' | 'vanguardRear' | 'subFlagship' | 'subWing1' | 'subWing2';
+  positionLabel: string; // e.g. "主力旗艦", "前衛先頭(タンク)"
+  shipId: string;
+  shipName: string;
+  japaneseName?: string;
+  role: string;
+  reason: string;
+  recommendedGears?: string[];
+}
+
+export interface SuggestedFleetResponse {
+  fleetName: string;
+  tacticalConcept: string;
+  focusMode: 'mob' | 'boss' | 'antiAir' | 'nightAsw' | 'lowCost';
+  mainFleet: SuggestedShipSlot[];
+  vanguardFleet: SuggestedShipSlot[];
+  subFleet?: SuggestedShipSlot[];
+  generalAdvice: string;
+  keySynergies: string[];
+  stageMatchScore: number;
+  isMock?: boolean;
+}
+

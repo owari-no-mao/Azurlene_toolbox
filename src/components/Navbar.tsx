@@ -92,10 +92,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               id="btn-ai-advisor"
               onClick={onOpenAdvisor}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500/20 to-purple-500/20 hover:from-amber-500/30 hover:to-purple-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold transition-all shadow-sm"
-              title="AI戦術アドバイザー（艦隊診断・装備推奨）"
+              title="AI戦術アドバイザー（海域別最適編成提案・艦隊診断）"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-              <span className="hidden sm:inline">AI戦術診断</span>
+              <span className="hidden sm:inline">AI自動編成 & 診断</span>
             </button>
 
             {/* Presets Button */}

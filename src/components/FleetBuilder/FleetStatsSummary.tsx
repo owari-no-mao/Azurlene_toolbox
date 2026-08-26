@@ -19,12 +19,14 @@ interface FleetStatsSummaryProps {
   stats: FleetCalculatedStats;
   selectedStage: StageData;
   onSelectStage: (stage: StageData) => void;
+  onOpenAdvisor?: () => void;
 }
 
 export const FleetStatsSummary: React.FC<FleetStatsSummaryProps> = ({
   stats,
   selectedStage,
   onSelectStage,
+  onOpenAdvisor,
 }) => {
   const asvState = getAirSuperiorityState(stats.airSuperiorityValue, selectedStage.recommendedAsv);
 
@@ -62,6 +64,16 @@ export const FleetStatsSummary: React.FC<FleetStatsSummaryProps> = ({
             <span className="text-[10px] font-black px-2 py-0.5 rounded bg-teal-950 text-teal-300 border border-teal-700">
               ⚓ 対潜装備推奨
             </span>
+          )}
+
+          {onOpenAdvisor && (
+            <button
+              onClick={onOpenAdvisor}
+              className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-slate-950 font-black text-xs shadow-md shadow-amber-500/20 transition-all ml-1"
+            >
+              <Sparkles className="w-3.5 h-3.5 fill-slate-950" />
+              <span>🤖 この海域の最適編成をAI提案</span>
+            </button>
           )}
         </div>
 

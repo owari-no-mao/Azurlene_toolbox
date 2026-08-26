@@ -353,10 +353,10 @@ export const FleetView: React.FC<FleetViewProps> = ({
         <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
           <button
             onClick={onOpenAdvisor}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-purple-500/20 hover:from-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold shadow-sm"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-slate-950 border border-amber-400/40 text-xs font-black shadow-md shadow-amber-500/20 transition-all"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-            <span>AI戦術診断</span>
+            <Sparkles className="w-3.5 h-3.5 fill-slate-950 text-slate-950 animate-pulse" />
+            <span>AI戦術アドバイザー & 最適編成</span>
           </button>
 
           {/* Preset Gear Batch Dropdown */}
@@ -385,6 +385,7 @@ export const FleetView: React.FC<FleetViewProps> = ({
         stats={fleetStats}
         selectedStage={selectedStage}
         onSelectStage={onSelectStage}
+        onOpenAdvisor={onOpenAdvisor}
       />
 
       {/* Fleet Formation Layout */}

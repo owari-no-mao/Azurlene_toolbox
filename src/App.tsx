@@ -168,6 +168,7 @@ export default function App() {
         onClose={() => setIsAdvisorOpen(false)}
         currentFleet={currentFleet}
         selectedStage={selectedStage}
+        onApplyFleet={handleUpdateFleet}
       />
 
       {/* Export / Import Modal */}
