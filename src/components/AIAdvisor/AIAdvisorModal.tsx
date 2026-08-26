@@ -298,16 +298,16 @@ ${suggestResult.generalAdvice}`;
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-slate-950/80">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-amber-500/20">
-              <Sparkles className="w-5 h-5 animate-pulse" />
+            <div className="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-slate-950 shadow-sm">
+              <Sparkles className="w-4 h-4 fill-slate-950" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base sm:text-lg font-black text-white tracking-tight">
-                  AI戦術アドバイザー & 最適艦隊自動提案
+                  AI戦略アドバイザー
                 </h3>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500/20 to-purple-500/20 text-amber-300 border border-amber-500/30">
-                  Gemini 3.7 Flash
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  Gemini
                 </span>
               </div>
               <p className="text-xs text-slate-400 flex items-center gap-1.5 mt-0.5">
@@ -345,10 +345,7 @@ ${suggestResult.generalAdvice}`;
             }`}
           >
             <Bot className="w-4 h-4" />
-            <span>🤖 最適艦隊AI自動提案</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-950/80 text-amber-300 border border-amber-800/60">
-              新機能
-            </span>
+            <span>最適艦隊AI自動提案</span>
           </button>
 
           <button
@@ -360,7 +357,7 @@ ${suggestResult.generalAdvice}`;
             }`}
           >
             <Sparkles className="w-4 h-4" />
-            <span>💡 現編成の戦術診断 & Q&A</span>
+            <span>現編成の戦術診断</span>
           </button>
         </div>
 
@@ -501,7 +498,7 @@ ${suggestResult.generalAdvice}`;
                     <button
                       onClick={() => handleRequestSuggestion()}
                       disabled={isSuggesting}
-                      className="px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-lg shadow-amber-500/20 disabled:opacity-50 transition-all shrink-0"
+                      className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 disabled:opacity-50 transition-all shrink-0"
                     >
                       {isSuggesting ? (
                         <>
@@ -536,7 +533,7 @@ ${suggestResult.generalAdvice}`;
                   <div className="flex items-center gap-2 text-amber-400 text-xs font-bold">
                     <Loader2 className="w-4 h-4 animate-spin" />
                     <span>
-                      Gemini 3.7 Flash が海域「{selectedStage.displayName}」のギミックと艦船データを分析中...
+                      海域「{selectedStage.displayName}」のギミックと艦船データを分析中...
                     </span>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -551,7 +548,7 @@ ${suggestResult.generalAdvice}`;
               {suggestResult && !isSuggesting && (
                 <div className="space-y-4">
                   {/* Result Header Banner */}
-                  <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/30 border border-amber-500/40 space-y-3">
+                  <div className="p-4 rounded-2xl bg-slate-900 border border-amber-500/40 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
@@ -569,7 +566,7 @@ ${suggestResult.generalAdvice}`;
 
                       <div className="flex items-center gap-2">
                         {suggestResult.stageMatchScore && (
-                          <div className="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-amber-500/30 flex items-center gap-1.5">
+                          <div className="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-500/30 flex items-center gap-1.5">
                             <span className="text-[10px] text-slate-400">海域適合度</span>
                             <span className="text-sm font-black text-amber-400">
                               {suggestResult.stageMatchScore}%
@@ -592,7 +589,7 @@ ${suggestResult.generalAdvice}`;
                         {onApplyFleet && (
                           <button
                             onClick={handleApplyFleet}
-                            className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 transition-all"
+                            className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all"
                           >
                             <CheckCircle2 className="w-4 h-4" />
                             <span>この編成を艦隊に反映</span>
@@ -831,7 +828,7 @@ ${suggestResult.generalAdvice}`;
                       {onApplyFleet && (
                         <button
                           onClick={handleApplyFleet}
-                          className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-md shadow-emerald-500/20 transition-all"
+                          className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all"
                         >
                           <CheckCircle2 className="w-4 h-4" />
                           <span>この提案編成を現在の艦隊に適用する</span>
@@ -844,8 +841,8 @@ ${suggestResult.generalAdvice}`;
 
               {/* Initial State Prompt */}
               {!suggestResult && !isSuggesting && !suggestError && (
-                <div className="p-10 text-center rounded-2xl bg-slate-950/60 border border-slate-800/80 space-y-4">
-                  <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amber-500/20 to-purple-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                <div className="p-10 text-center rounded-2xl bg-slate-950/60 border border-slate-800 space-y-4">
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-slate-900 border border-amber-500/30 flex items-center justify-center text-amber-400">
                     <Bot className="w-8 h-8" />
                   </div>
                   <div className="space-y-1 max-w-md mx-auto">
@@ -859,7 +856,7 @@ ${suggestResult.generalAdvice}`;
                   </div>
                   <button
                     onClick={() => handleRequestSuggestion()}
-                    className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-slate-950 font-black text-xs inline-flex items-center gap-2 shadow-lg shadow-amber-500/25 transition-all"
+                    className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs inline-flex items-center gap-2 transition-all"
                   >
                     <Zap className="w-4 h-4 fill-slate-950" />
                     <span>今すぐ最適編成を自動提案させる</span>
@@ -905,7 +902,7 @@ ${suggestResult.generalAdvice}`;
                       handleRequestDiagnosis(preset);
                     }}
                     disabled={isDiagnosing}
-                    className="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 transition-all disabled:opacity-50"
+                    className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium border border-slate-700 transition-all disabled:opacity-50"
                   >
                     {preset}
                   </button>
@@ -927,7 +924,7 @@ ${suggestResult.generalAdvice}`;
                 <button
                   onClick={() => handleRequestDiagnosis()}
                   disabled={isDiagnosing}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-md shadow-cyan-500/20 disabled:opacity-50 transition-all"
+                  className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs flex items-center gap-1.5 disabled:opacity-50 transition-all"
                 >
                   {isDiagnosing ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

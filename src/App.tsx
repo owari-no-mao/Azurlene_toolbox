@@ -9,9 +9,7 @@ import { INITIAL_PRESET_FLEETS } from './data/presetFleets';
 import { STAGES_DATA } from './data/stagesData';
 import { Navbar, ActiveTab } from './components/Navbar';
 import { FleetView } from './components/FleetBuilder/FleetView';
-import { EquipmentManagerView } from './components/Equipment/EquipmentManagerView';
 import { ExpCalculatorView } from './components/ExpCalculator/ExpCalculatorView';
-import { PRShipResearchView } from './components/ExpCalculator/PRShipResearchView';
 import { ShipDatabaseView } from './components/ShipDatabase/ShipDatabaseView';
 import { AIAdvisorModal } from './components/AIAdvisor/AIAdvisorModal';
 import { ExportImportModal } from './components/Common/ExportImportModal';
@@ -132,20 +130,11 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'equipment' && <EquipmentManagerView />}
-
         {activeTab === 'exp' && (
           <ExpCalculatorView
             currentFleet={currentFleet}
             selectedStage={selectedStage}
             onSelectStage={setSelectedStage}
-          />
-        )}
-
-        {activeTab === 'pr' && (
-          <PRShipResearchView
-            currentFleet={currentFleet}
-            selectedStage={selectedStage}
           />
         )}
 

@@ -38,47 +38,51 @@ const HULL_CATEGORIES: { label: string; types: HullType[] }[] = [
 ];
 
 const TIER_ORDER: Record<ShipTier, number> = {
-  EX: 4,
-  SS: 3,
-  S: 2,
-  A: 1,
+  EX: 5,
+  SS: 4,
+  S: 3,
+  A: 2,
+  B: 1,
 };
 
 const TIER_META: Record<
   ShipTier,
-  { label: string; title: string; badgeClass: string; borderClass: string; bgClass: string; textClass: string }
+  { label: string; badgeClass: string; borderClass: string; bgClass: string; textClass: string }
 > = {
   EX: {
     label: 'Tier EX',
-    title: '環境覇権 / 神Tier',
-    badgeClass: 'bg-gradient-to-r from-amber-400 via-rose-500 to-purple-500 text-slate-950 font-black shadow-md shadow-amber-500/20',
+    badgeClass: 'bg-amber-500 text-slate-950 font-bold',
     borderClass: 'border-amber-500/50',
-    bgClass: 'from-amber-950/30 to-purple-950/20',
+    bgClass: 'bg-slate-900',
     textClass: 'text-amber-300',
   },
   SS: {
     label: 'Tier SS',
-    title: '最上位 / 準人権級',
-    badgeClass: 'bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-black shadow-md shadow-cyan-500/20',
+    badgeClass: 'bg-cyan-500 text-slate-950 font-bold',
     borderClass: 'border-cyan-500/50',
-    bgClass: 'from-cyan-950/30 to-blue-950/20',
+    bgClass: 'bg-slate-900',
     textClass: 'text-cyan-300',
   },
   S: {
     label: 'Tier S',
-    title: '一線級主力 / 高難度適性',
-    badgeClass: 'bg-gradient-to-r from-blue-400 to-indigo-500 text-white font-bold',
+    badgeClass: 'bg-blue-600 text-white font-bold',
     borderClass: 'border-blue-500/50',
-    bgClass: 'from-blue-950/30 to-slate-900',
+    bgClass: 'bg-slate-900',
     textClass: 'text-blue-300',
   },
   A: {
     label: 'Tier A',
-    title: '優秀 / 特定海域・育成特化',
-    badgeClass: 'bg-emerald-500 text-slate-950 font-bold',
+    badgeClass: 'bg-emerald-600 text-white font-bold',
     borderClass: 'border-emerald-500/50',
-    bgClass: 'from-emerald-950/30 to-slate-900',
+    bgClass: 'bg-slate-900',
     textClass: 'text-emerald-300',
+  },
+  B: {
+    label: 'Tier B',
+    badgeClass: 'bg-slate-700 text-slate-200 font-bold',
+    borderClass: 'border-slate-600',
+    bgClass: 'bg-slate-900',
+    textClass: 'text-slate-300',
   },
 };
 
@@ -213,7 +217,7 @@ export const ShipDatabaseView: React.FC = () => {
         <div className="space-y-1.5 pt-1">
           <div className="text-[11px] font-bold text-slate-400 flex items-center gap-1.5">
             <Crown className="w-3.5 h-3.5 text-amber-400" />
-            <span>強さTier絞り込み:</span>
+            <span>Tier絞り込み:</span>
           </div>
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar flex-wrap">
             <button
@@ -224,9 +228,9 @@ export const ShipDatabaseView: React.FC = () => {
                   : 'bg-slate-950 hover:bg-slate-800 text-slate-400 border border-slate-800'
               }`}
             >
-              すべて (Tier A以上)
+              すべて
             </button>
-            {(['EX', 'SS', 'S', 'A'] as ShipTier[]).map((tierKey) => {
+            {(['EX', 'SS', 'S', 'A', 'B'] as ShipTier[]).map((tierKey) => {
               const meta = TIER_META[tierKey];
               const isSelected = selectedTier === tierKey;
               return (
@@ -240,7 +244,6 @@ export const ShipDatabaseView: React.FC = () => {
                   }`}
                 >
                   <span>{meta.label}</span>
-                  <span className="text-[10px] opacity-80 font-normal">({meta.title})</span>
                 </button>
               );
             })}
@@ -377,10 +380,10 @@ export const ShipDatabaseView: React.FC = () => {
 
             {/* Tier Evaluation & Role Banner */}
             {selectedShip.tierDescription && (
-              <div className={`p-4 rounded-xl bg-gradient-to-r ${activeTierMeta.bgClass} border ${activeTierMeta.borderClass} space-y-1.5 shadow-inner`}>
+              <div className={`p-4 rounded-xl ${activeTierMeta.bgClass} border ${activeTierMeta.borderClass} space-y-1.5`}>
                 <div className="flex items-center gap-2 text-xs font-black text-white">
                   <Crown className={`w-4 h-4 ${activeTierMeta.textClass}`} />
-                  <span>強さ評価・運用特徴: 【{activeTierMeta.label} - {activeTierMeta.title}】</span>
+                  <span>運用特徴: 【{activeTierMeta.label}】</span>
                 </div>
                 <p className="text-xs text-slate-200 leading-relaxed font-medium">
                   {selectedShip.tierDescription}
@@ -440,7 +443,7 @@ export const ShipDatabaseView: React.FC = () => {
 
             {/* Historical Warship Dossier (史実艦艇アーカイブ / 艦歴) */}
             {selectedShip.historicalClass && (
-              <div className="p-4 rounded-xl bg-gradient-to-br from-amber-950/20 via-slate-950/80 to-slate-900 border border-amber-800/40 space-y-3 shadow-inner">
+              <div className="p-4 rounded-xl bg-slate-950/90 border border-amber-800/40 space-y-3 shadow-inner">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-black text-amber-300 uppercase tracking-wider flex items-center gap-2">
                     <Anchor className="w-4 h-4 text-amber-400" />

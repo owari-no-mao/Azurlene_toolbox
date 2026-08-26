@@ -49,22 +49,22 @@ interface ShipCardProps {
 }
 
 const RARITY_GRADIENTS: Record<Rarity, string> = {
-  UR: 'from-amber-400 via-rose-500 to-cyan-400 text-white border-amber-300 shadow-amber-500/20',
-  DR: 'from-amber-400 via-rose-500 to-cyan-400 text-white border-amber-300 shadow-amber-500/20',
-  SSR: 'from-amber-500 to-yellow-300 text-slate-950 border-amber-400 shadow-amber-500/20',
-  PR: 'from-amber-500 to-yellow-300 text-slate-950 border-amber-400 shadow-amber-500/20',
-  SR: 'from-purple-600 to-pink-500 text-white border-purple-400 shadow-purple-500/20',
-  R: 'from-blue-600 to-cyan-500 text-white border-blue-400 shadow-blue-500/20',
-  N: 'from-slate-600 to-slate-400 text-white border-slate-500',
+  UR: 'bg-amber-500 text-slate-950 border-amber-300 font-black',
+  DR: 'bg-amber-500 text-slate-950 border-amber-300 font-black',
+  SSR: 'bg-yellow-500 text-slate-950 border-yellow-400 font-black',
+  PR: 'bg-yellow-500 text-slate-950 border-yellow-400 font-black',
+  SR: 'bg-purple-600 text-white border-purple-400 font-bold',
+  R: 'bg-blue-600 text-white border-blue-400 font-bold',
+  N: 'bg-slate-700 text-slate-200 border-slate-600 font-bold',
 };
 
 const RARITY_BG_BORDER: Record<Rarity, string> = {
-  UR: 'border-amber-400/60 bg-gradient-to-b from-slate-900/90 to-amber-950/20 shadow-lg shadow-amber-500/10',
-  DR: 'border-amber-400/60 bg-gradient-to-b from-slate-900/90 to-amber-950/20 shadow-lg shadow-amber-500/10',
-  SSR: 'border-yellow-500/40 bg-gradient-to-b from-slate-900/90 to-yellow-950/15',
-  PR: 'border-yellow-500/40 bg-gradient-to-b from-slate-900/90 to-yellow-950/15',
-  SR: 'border-purple-500/40 bg-gradient-to-b from-slate-900/90 to-purple-950/15',
-  R: 'border-blue-500/40 bg-gradient-to-b from-slate-900/90 to-blue-950/15',
+  UR: 'border-amber-400/60 bg-slate-900/90',
+  DR: 'border-amber-400/60 bg-slate-900/90',
+  SSR: 'border-yellow-500/40 bg-slate-900/90',
+  PR: 'border-yellow-500/40 bg-slate-900/90',
+  SR: 'border-purple-500/40 bg-slate-900/90',
+  R: 'border-blue-500/40 bg-slate-900/90',
   N: 'border-slate-700 bg-slate-900/80',
 };
 
@@ -121,13 +121,13 @@ export const ShipCard: React.FC<ShipCardProps> = ({
               {slotLabel}
             </span>
             <span
-              className={`px-1.5 py-0.5 rounded text-[10px] font-black bg-gradient-to-r ${
+              className={`px-1.5 py-0.5 rounded text-[10px] ${
                 RARITY_GRADIENTS[baseData.rarity]
               }`}
             >
               {baseData.rarity}
             </span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-800/80 text-cyan-300 border border-cyan-800/50">
+            <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-800 text-cyan-300 border border-cyan-800/50">
               {baseData.hullType}
             </span>
           </div>
@@ -137,7 +137,7 @@ export const ShipCard: React.FC<ShipCardProps> = ({
               <button
                 onClick={onOpenTrainingDetails}
                 title="育成状況・ステータス詳細"
-                className="flex items-center gap-1 px-1.5 py-1 rounded bg-gradient-to-r from-amber-500/20 to-cyan-500/20 hover:from-amber-500/30 hover:to-cyan-500/30 text-amber-300 text-[10px] font-bold border border-amber-500/40 shadow-sm transition-all"
+                className="flex items-center gap-1 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 text-[10px] font-bold border border-slate-700 transition-all"
               >
                 <Sliders className="w-3 h-3 text-cyan-400" />
                 <span className="hidden sm:inline">育成詳細</span>
@@ -175,7 +175,7 @@ export const ShipCard: React.FC<ShipCardProps> = ({
               className="w-16 h-16 rounded-lg"
             />
             {shipInstance.isRetrofit && (
-              <span className="absolute bottom-0 inset-x-0 bg-gradient-to-r from-amber-600 to-yellow-500 text-[9px] font-black text-slate-950 text-center py-0.2 z-10">
+              <span className="absolute bottom-0 inset-x-0 bg-amber-500 text-[9px] font-black text-slate-950 text-center py-0.2 z-10">
                 改 KAI
               </span>
             )}
@@ -192,7 +192,7 @@ export const ShipCard: React.FC<ShipCardProps> = ({
               </h4>
             </div>
             {baseData.historicalClass ? (
-              <p className="text-[10px] text-amber-300/90 truncate font-medium" title={baseData.historicalClass}>
+              <p className="text-[10px] text-amber-300 truncate font-medium" title={baseData.historicalClass}>
                 {baseData.historicalClass}
               </p>
             ) : (
@@ -201,7 +201,7 @@ export const ShipCard: React.FC<ShipCardProps> = ({
 
             {/* Level Control & Affection */}
             <div className="flex items-center gap-1.5 mt-1">
-              <div className="flex items-center gap-1 bg-slate-950/80 px-1.5 py-0.5 rounded border border-slate-800">
+              <div className="flex items-center gap-1 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800">
                 <span className="text-[10px] text-cyan-400 font-bold">Lv</span>
                 <input
                   type="number"
@@ -217,7 +217,7 @@ export const ShipCard: React.FC<ShipCardProps> = ({
               <select
                 value={shipInstance.affection}
                 onChange={(e) => onUpdateAffection(e.target.value as AffectionLevel)}
-                className="bg-slate-950/80 text-[10px] font-bold text-rose-300 border border-slate-800 rounded px-1.5 py-0.5 focus:outline-none"
+                className="bg-slate-950 text-[10px] font-bold text-rose-300 border border-slate-800 rounded px-1.5 py-0.5 focus:outline-none"
               >
                 <option value="normal">通常 (100%)</option>
                 <option value="love">愛 (+3%)</option>
@@ -229,7 +229,7 @@ export const ShipCard: React.FC<ShipCardProps> = ({
         </div>
 
         {/* EXP Progress Bar & Skill Level Badges */}
-        <div className="mb-2 p-1.5 rounded-lg bg-slate-950/80 border border-slate-800/80 space-y-1.5">
+        <div className="mb-2 p-1.5 rounded-lg bg-slate-950 border border-slate-800 space-y-1.5">
           {/* EXP Bar */}
           <div className="flex items-center justify-between text-[10px] font-mono">
             <span className="text-slate-400">EXP進捗:</span>
@@ -240,7 +240,7 @@ export const ShipCard: React.FC<ShipCardProps> = ({
           {shipInstance.level < 125 && (
             <div className="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
               <div
-                className="bg-gradient-to-r from-cyan-500 to-blue-500 h-full rounded-full transition-all duration-300"
+                className="bg-cyan-500 h-full rounded-full transition-all duration-300"
                 style={{ width: `${expProgress.percent}%` }}
               />
             </div>

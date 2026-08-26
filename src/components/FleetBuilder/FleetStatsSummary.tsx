@@ -68,11 +68,13 @@ export const FleetStatsSummary: React.FC<FleetStatsSummaryProps> = ({
 
           {onOpenAdvisor && (
             <button
+              id="btn-stage-ai-strategy"
               onClick={onOpenAdvisor}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-slate-950 font-black text-xs shadow-md shadow-amber-500/20 transition-all ml-1"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs whitespace-nowrap transition-all ml-1"
+              title="この海域の最適編成をAI提案"
             >
               <Sparkles className="w-3.5 h-3.5 fill-slate-950" />
-              <span>🤖 この海域の最適編成をAI提案</span>
+              <span>AI戦略提案</span>
             </button>
           )}
         </div>
@@ -120,7 +122,7 @@ export const FleetStatsSummary: React.FC<FleetStatsSummaryProps> = ({
           {/* Progress bar */}
           <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-2">
             <div
-              className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300"
+              className="h-full bg-cyan-500 transition-all duration-300"
               style={{
                 width: `${Math.min(
                   100,

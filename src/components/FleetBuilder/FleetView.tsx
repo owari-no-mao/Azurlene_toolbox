@@ -333,7 +333,7 @@ export const FleetView: React.FC<FleetViewProps> = ({
               onClick={() => setActiveFleetIndex(idx)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                 activeFleetIndex === idx
-                  ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md shadow-cyan-600/30 border border-cyan-400/40'
+                  ? 'bg-cyan-600 text-white shadow-sm border border-cyan-500'
                   : 'bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800'
               }`}
             >
@@ -350,13 +350,15 @@ export const FleetView: React.FC<FleetViewProps> = ({
         </div>
 
         {/* Quick Tools & AI Advisor */}
-        <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <div className="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap sm:flex-nowrap">
           <button
+            id="btn-fleet-ai-strategy"
             onClick={onOpenAdvisor}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-slate-950 border border-amber-400/40 text-xs font-black shadow-md shadow-amber-500/20 transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 border border-amber-400 text-xs font-bold whitespace-nowrap shrink-0 transition-all shadow-sm"
+            title="AI戦略・最適編成提案"
           >
-            <Sparkles className="w-3.5 h-3.5 fill-slate-950 text-slate-950 animate-pulse" />
-            <span>AI戦術アドバイザー & 最適編成</span>
+            <Sparkles className="w-3.5 h-3.5 fill-slate-950 text-slate-950" />
+            <span>AI戦略</span>
           </button>
 
           {/* Preset Gear Batch Dropdown */}

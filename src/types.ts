@@ -98,7 +98,7 @@ export interface EquippedItem {
   enhancementLevel: number; // 0 to 13 (+0 ~ +13)
 }
 
-export type ShipTier = 'EX' | 'SS' | 'S' | 'A';
+export type ShipTier = 'EX' | 'SS' | 'S' | 'A' | 'B';
 
 export interface ShipSkillInfo {
   id: string;

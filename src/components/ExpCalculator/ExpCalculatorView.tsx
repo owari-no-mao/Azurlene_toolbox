@@ -138,7 +138,7 @@ export const ExpCalculatorView: React.FC<ExpCalculatorViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Title & Stage Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/40 p-5 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Calculator className="w-5 h-5 text-cyan-400" />
@@ -408,7 +408,7 @@ export const ExpCalculatorView: React.FC<ExpCalculatorViewProps> = ({
             </div>
 
             {/* Total Stage Runs Needed */}
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-cyan-950/40 to-blue-950/30 border border-cyan-500/40 relative overflow-hidden shadow-lg shadow-cyan-950/30">
+            <div className="p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/40 relative overflow-hidden shadow-lg">
               <div className="flex items-center justify-between text-xs text-cyan-300 font-bold mb-2">
                 <span>必要海域周回数</span>
                 <span className="text-xs font-mono px-2 py-0.5 rounded bg-cyan-900/60 text-cyan-200 border border-cyan-700">
